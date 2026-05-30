@@ -8,7 +8,7 @@ using System.Xml.Linq;
 
 namespace Sudoku
 {
-    public partial class SudokuWindow : Form
+    public partial class SudokuWindow : SudokuLogic
     {
         private TextBox[,] cells = new TextBox[9, 9];
 
@@ -26,13 +26,13 @@ namespace Sudoku
             Create_Sudoku_Grid();
             Initialize_Grid_Numbers();
         }
-       /// <summary>
-       /// Create 81 cells that are separeted in 3x3 nine squares, button "Solve" and button "Reset".
-       /// </summary>       
+        /// <summary>
+        /// Create 81 cells that are separeted in 3x3 nine squares, button "Solve" and button "Reset".
+        /// </summary>       
 
-        private void Create_Sudoku_Grid() 
+        private void Create_Sudoku_Grid()
         {
-            
+
             mistakes_label = new Label();
             mistakes_label.Text = "Mistakes: 0/3";
             mistakes_label.Font = new Font("Arial", 14, FontStyle.Bold);
@@ -57,7 +57,7 @@ namespace Sudoku
 
                     // it works beacuse because first tree columns/rows will jive us 0, second three - 6 and the last - 12
 
-                    box.Left = 20 + j * cell_size + x_cells_offset; 
+                    box.Left = 20 + j * cell_size + x_cells_offset;
                     box.Top = 55 + i * cell_size + y_cells_offset;
 
                     box.KeyPress += Check_Valid_Input;
@@ -73,7 +73,7 @@ namespace Sudoku
             solveButton = new Button();
             solveButton.Text = "Solve";
             solveButton.Font = new Font("Arial", 12, FontStyle.Bold);
-            solveButton.Location = new Point(90, 475); 
+            solveButton.Location = new Point(90, 475);
             solveButton.Size = new Size(120, 40);
             solveButton.Click += SolveButton_Click;
             this.Controls.Add(solveButton);
@@ -81,9 +81,9 @@ namespace Sudoku
             resetButton = new Button();
             resetButton.Text = "Reset";
             resetButton.Font = new Font("Arial", 12, FontStyle.Bold);
-            resetButton.Location = new Point(230, 475); 
+            resetButton.Location = new Point(230, 475);
             resetButton.Size = new Size(120, 40);
-            resetButton.Click += ResetButton_Click; 
+            resetButton.Click += ResetButton_Click;
             this.Controls.Add(resetButton);
 
             this.ClientSize = new Size(460, 580);
@@ -164,10 +164,10 @@ namespace Sudoku
         /// Check that the input will be a number or Backspace
         /// </summary>
         /// <param name="character"> Pressed key symbol </param>
-        private void Check_Valid_Input(object sender, KeyPressEventArgs character) 
+        private void Check_Valid_Input(object sender, KeyPressEventArgs character)
         {
             if (!char.IsDigit(character.KeyChar) || character.KeyChar == '0') // it is enough to check only for 0 and chracters != digits
-                                                              // because we can put in the cell only 1 number so user can't put 11 or so on
+                                                                              // because we can put in the cell only 1 number so user can't put 11 or so on
             {
                 if (character.KeyChar != (char)Keys.Back) // if Backspace
                 {
@@ -212,7 +212,7 @@ namespace Sudoku
 
             else
                 current_box.ForeColor = Color.Black;
-           
+
         }
         /// <summary>
         /// Reset the game 
@@ -283,25 +283,23 @@ namespace Sudoku
         /// </summary>
         private void SolveButton_Click(object sender, EventArgs e) // if the user clicks the button
         {
-            
+
             int[,] board = ConvertGridToMatrix();
 
-            if (Solve(board))
             {
-                
+
                 UpdateGridFromMatrix(board);
                 MessageBox.Show("Sudoku was successfully solved by Solver");
             }
             else
             {
-                MessageBox.Show("This field doesn't have a solution");
             }
         }
         /// <summary>
         /// Handling the game restart button; 
         /// Asks the user again via a dialog box and, if accepted, restarts the game.
         /// </summary>
-    
+
         private void ResetButton_Click(object sender, EventArgs e)
         {
             // double chech if the user want to reset
@@ -309,7 +307,7 @@ namespace Sudoku
 
             if (dialogResult == DialogResult.Yes)
             {
-                Reset_Game(); 
+                Reset_Game();
             }
         }
 
