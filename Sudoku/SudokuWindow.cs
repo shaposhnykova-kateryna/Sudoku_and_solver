@@ -286,6 +286,7 @@ namespace Sudoku
 
             int[,] board = ConvertGridToMatrix();
 
+            if (SudokuLogic.Solve(board))
             {
 
                 UpdateGridFromMatrix(board);
@@ -293,6 +294,7 @@ namespace Sudoku
             }
             else
             {
+                MessageBox.Show("This field doesn't have a solution, you have done a mistake somewhere");
             }
         }
         /// <summary>
